@@ -4,14 +4,14 @@ All URIs are relative to *https://organization.sandbox.cybrid.app*
 
 | Method | HTTP request | Description |
 | ------ | ------------ | ----------- |
-| [**create_subscription_delivery**](SubscriptionDeliveriesOrganizationApi.md#create_subscription_delivery) | **POST** /api/subscription_deliveries/ | Create SubscriptionDelivery |
+| [**create_subscription_delivery**](SubscriptionDeliveriesOrganizationApi.md#create_subscription_delivery) | **POST** /api/subscription_deliveries | Create SubscriptionDelivery |
 | [**get_subscription_delivery**](SubscriptionDeliveriesOrganizationApi.md#get_subscription_delivery) | **GET** /api/subscription_deliveries/{subscription_delivery_guid} | Get Subscription Delivery  |
 | [**list_subscription_deliveries**](SubscriptionDeliveriesOrganizationApi.md#list_subscription_deliveries) | **GET** /api/subscription_deliveries | Get subscription deliveries list |
 
 
 ## create_subscription_delivery
 
-> <SubscriptionDeliveryOrganizationModel> create_subscription_delivery(post_subscription_delivery_organization_model)
+> <SubscriptionDeliveryOrganizationModel> create_subscription_delivery(post_subscription_delivery_organization_model, opts)
 
 Create SubscriptionDelivery
 
@@ -33,10 +33,13 @@ end
 
 api_instance = CybridApiOrganization::SubscriptionDeliveriesOrganizationApi.new
 post_subscription_delivery_organization_model = CybridApiOrganization::PostSubscriptionDeliveryOrganizationModel.new({subscription_event_guid: 'subscription_event_guid_example', subscription_guid: 'subscription_guid_example'}) # PostSubscriptionDeliveryOrganizationModel | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | A unique key, such as a UUID, that identifies this request and any retries of it.
+}
 
 begin
   # Create SubscriptionDelivery
-  result = api_instance.create_subscription_delivery(post_subscription_delivery_organization_model)
+  result = api_instance.create_subscription_delivery(post_subscription_delivery_organization_model, opts)
   p result
 rescue CybridApiOrganization::ApiError => e
   puts "Error when calling SubscriptionDeliveriesOrganizationApi->create_subscription_delivery: #{e}"
@@ -47,12 +50,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<SubscriptionDeliveryOrganizationModel>, Integer, Hash)> create_subscription_delivery_with_http_info(post_subscription_delivery_organization_model)
+> <Array(<SubscriptionDeliveryOrganizationModel>, Integer, Hash)> create_subscription_delivery_with_http_info(post_subscription_delivery_organization_model, opts)
 
 ```ruby
 begin
   # Create SubscriptionDelivery
-  data, status_code, headers = api_instance.create_subscription_delivery_with_http_info(post_subscription_delivery_organization_model)
+  data, status_code, headers = api_instance.create_subscription_delivery_with_http_info(post_subscription_delivery_organization_model, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <SubscriptionDeliveryOrganizationModel>
@@ -66,6 +69,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **post_subscription_delivery_organization_model** | [**PostSubscriptionDeliveryOrganizationModel**](PostSubscriptionDeliveryOrganizationModel.md) |  |  |
+| **idempotency_key** | **String** | A unique key, such as a UUID, that identifies this request and any retries of it. | [optional] |
 
 ### Return type
 
